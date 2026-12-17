@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempo – Focus timer for people who build things</title>
+<meta name="description" content="Tempo is a simple focus timer with built-in breaks and a daily streak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a href="#top" class="logo">Tempo</a>
+  <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <nav id="menu">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#start" class="btn small">Get started</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Work in focused rounds. Rest on purpose.</h1>
+      <p>Tempo runs 25-minute focus rounds with short breaks, and keeps a streak so you can see your effort add up.</p>
+      <div class="cta-row">
+        <a href="#start" class="btn">Start free</a>
+        <a href="#how" class="btn ghost">See how it works</a>
+      </div>
+    </div>
+    <div class="timer" aria-live="off">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="track" cx="100" cy="100" r="90"/>
+        <circle class="progress" id="ring" cx="100" cy="100" r="90"/>
+      </svg>
+      <div class="timer-inner">
+        <span id="time">25:00</span>
+        <button id="toggle" class="btn small">Try it: start</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <h2>Everything you need, nothing you don't</h2>
+    <div class="grid">
+      <article class="card reveal"><h3>Focus rounds</h3><p>Pick 15, 25 or 50 minutes. One tap starts the round.</p></article>
+      <article class="card reveal"><h3>Automatic breaks</h3><p>Short and long breaks start on their own, so you never lose your rhythm.</p></article>
+      <article class="card reveal"><h3>Daily streak</h3><p>Finish one round a day to keep your streak alive.</p></article>
+      <article class="card reveal"><h3>Works on any screen</h3><p>The layout adapts from phones to wide monitors.</p></article>
+    </div>
+  </section>
+
+  <section id="how" class="section alt">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li class="reveal"><strong>Choose a task.</strong> Write what you will work on.</li>
+      <li class="reveal"><strong>Start a round.</strong> Work until the timer ends.</li>
+      <li class="reveal"><strong>Take a break.</strong> Step away, then repeat.</li>
+    </ol>
+  </section>
+
+  <section id="start" class="section cta">
+    <h2>Start your first round today</h2>
+    <form id="signup" novalidate>
+      <label for="email" class="sr">Email address</label>
+      <input id="email" type="email" placeholder="you@example.com" required>
+      <button class="btn" type="submit">Get started</button>
+    </form>
+    <p id="msg" role="status"></p>
+  </section>
+</main>
+<footer><p>© 2026 Tempo. Built for the Auspify Web Development Internship, Task 1.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

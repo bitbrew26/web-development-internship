@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Basics Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <section id="start">
+    <h1>Web Basics Quiz</h1>
+    <p>Ten questions on HTML, CSS and JavaScript. Pick one answer for each question and see your score at the end.</p>
+    <p id="best"></p>
+    <button id="begin" class="primary">Start quiz</button>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="top"><span id="counter"></span><span id="score-live"></span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+    <h2 id="question"></h2>
+    <div id="options" class="options"></div>
+    <p id="explain" role="status"></p>
+    <button id="next" class="primary" hidden>Next question</button>
+  </section>
+
+  <section id="result" hidden>
+    <h1 id="verdict"></h1>
+    <p class="big" id="final"></p>
+    <p id="summary"></p>
+    <details><summary>Review your answers</summary><ol id="review"></ol></details>
+    <button id="retry" class="primary">Try again</button>
+  </section>
+</main>
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

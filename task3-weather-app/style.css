@@ -1,0 +1,39 @@
+:root{--bg:#101a2e;--panel:#1a2744;--line:#2c3d66;--text:#eaf0ff;--mute:#9db0d6;--sun:#ffc83d}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+.app{width:min(760px,92vw);margin:3rem auto;flex:1}
+h1{font-size:2rem;margin-bottom:1.2rem}
+.sr{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#search{display:flex;gap:.5rem}
+input{flex:1;min-width:0;padding:.85rem 1rem;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--text);font-size:1rem}
+button{padding:.85rem 1rem;border-radius:10px;border:0;background:var(--sun);color:#1b1b1b;font-weight:700;font-size:1rem;cursor:pointer}
+#locate,#unit{background:var(--panel);color:var(--text);border:2px solid var(--line)}
+#status{min-height:1.6rem;margin:.9rem 0;color:var(--mute)}
+#status.error{color:#ff8a80}
+.loading::after{content:"";display:inline-block;width:.9em;height:.9em;margin-left:.5rem;border:2px solid var(--mute);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-.1em}
+@keyframes spin{to{transform:rotate(360deg)}}
+.current{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.6rem;display:grid;grid-template-columns:1fr auto;gap:1.2rem}
+.desc{color:var(--mute);margin-top:.2rem}
+.temp-block{display:flex;align-items:center;gap:.8rem;font-size:3.6rem;font-weight:700}
+#icon{font-size:3.2rem}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;border-top:1px solid var(--line);padding-top:1rem}
+dt{color:var(--mute);font-size:.85rem}
+dd{font-size:1.15rem;font-weight:600;margin:0}
+.sub{margin:2rem 0 .8rem;font-size:1.2rem}
+.forecast{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem .5rem;text-align:center}
+.day .d{color:var(--mute);font-size:.9rem}
+.day .i{font-size:1.8rem;margin:.3rem 0}
+.day .hi{font-weight:700}
+.day .lo{color:var(--mute)}
+footer{text-align:center;padding:1.5rem;color:var(--mute);font-size:.85rem}
+footer a{color:var(--sun)}
+@media(max-width:560px){
+  .forecast{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+  .current{grid-template-columns:1fr}
+  .temp-block{font-size:3rem}
+  #search{flex-wrap:wrap}
+  #search input{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){.loading::after{animation:none}}
